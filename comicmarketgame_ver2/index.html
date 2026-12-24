@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>200×200 MAZE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="gb-console">
+    <!-- 左側：ゲームボーイ風スクリーン枠 -->
+    <div class="screen-bezel">
+      <div class="screen-header">
+        <span>200×200 MAZE</span>
+        <span id="coordDisplay">POS: (1, 1) / GOAL: (197, 197)</span>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="mazeCanvas" width="448" height="448"></canvas>
+
+        <!-- 全体マップ表示オーバーレイ（MキーまたはMAPボタンで切替） -->
+        <div id="mapOverlay" class="overlay hidden">
+          <div class="map-box">
+            <div class="map-title">200×200 FULL MAP</div>
+            <canvas id="minimapCanvas" width="200" height="200"></canvas>
+            <div class="map-legend">
+              <span class="dot player-dot"></span>現在地
+              <span class="dot goal-dot"></span>ゴール
+              <span id="routeLegend" class="hidden"><span class="dot route-dot"></span>推奨ルート</span>
+            </div>
+            <button id="closeMapBtn" class="pill-btn small">CLOSE (M)</button>
+          </div>
+        </div>
+
+        <!-- ゴールクリア画面 -->
+        <div id="clearOverlay" class="overlay hidden">
+          <div class="clear-box">
+            <p class="clear-title">GOAL CLEAR!</p>
+            <p class="clear-sub">200×200 MAZE COMPLETE</p>
+            <button id="clearRestartBtn" class="pill-btn">NEW MAZE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右側：十字キー＆操作パネル -->
+    <div class="controls-area">
+      <!-- 円形ベース付きのゲームボーイ風十字キー -->
+      <div class="dpad-circle-base">
+        <div class="dpad">
+          <button id="btn-up" class="dpad-btn up" aria-label="上">▲</button>
+          <button id="btn-left" class="dpad-btn left" aria-label="左">◀</button>
+          <div class="dpad-center">
+            <div class="dpad-center-dot"></div>
+          </div>
+          <button id="btn-right" class="dpad-btn right" aria-label="右">▶</button>
+          <button id="btn-down" class="dpad-btn down" aria-label="下">▼</button>
+        </div>
+      </div>
+
+      <!-- 操作説明テキスト -->
+      <div class="guide-text">
+        矢印キー（↑↓←→）または<br>
+        十字キーボタンで移動
+      </div>
+
+      <!-- MAP (M) / RESET / ANSWER ピル型ボタン -->
+      <div class="pill-btn-group">
+        <div class="pill-btn-row">
+          <button id="btn-map" class="pill-btn">MAP (M)</button>
+          <button id="btn-reset" class="pill-btn">RESET</button>
+        </div>
+        <div class="pill-btn-row">
+          <button id="btn-answer" class="pill-btn answer-btn">答え合わせ: OFF</button>
+        </div>
+      </div>
+
+      <!-- BGMオン/オフ切り替え -->
+      <button id="btn-bgm" class="bgm-toggle-btn">BGM: ON</button>
+    </div>
+  </div>
+
+  <!-- 自作BGM用オーディオ -->
+  <audio id="bgmAudio" src="bgm.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

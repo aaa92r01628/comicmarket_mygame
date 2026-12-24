@@ -1,0 +1,332 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #1e1f22;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+/* ゲームボーイ本体外装（ライトグレー＆右下大きな角丸） */
+.gb-console {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 36px;
+  background-color: #c8c6be;
+  padding: 28px 36px 28px 28px;
+  border-radius: 14px 14px 56px 14px;
+  box-shadow:
+    inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+    inset -3px -3px 8px rgba(0, 0, 0, 0.2),
+    0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* スクリーン枠（ダークグレー＆右下角丸） */
+.screen-bezel {
+  background-color: #5c5e68;
+  padding: 14px 20px 20px 20px;
+  border-radius: 10px 10px 42px 10px;
+  box-shadow: inset 2px 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* 画面上部ステータスヘッダー */
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #e2e4ec;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 448px;
+  height: 448px;
+  background-color: #133b11;
+  border: 2px solid #2b2d33;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* オーバーレイ共通（全体マップ / クリア画面） */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(15, 25, 15, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.map-box,
+.clear-box {
+  background-color: #2b2d33;
+  border: 2px solid #96bd15;
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+  color: #ffffff;
+}
+
+.map-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #96bd15;
+}
+
+#minimapCanvas {
+  border: 1px solid #5c5e68;
+  margin: 0 auto 10px auto;
+  background-color: #133b11;
+}
+
+.map-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.player-dot {
+  background-color: #1e88e5;
+}
+
+.goal-dot {
+  background-color: #ff3b30;
+}
+
+.route-dot {
+  background-color: #ff5252;
+}
+
+.clear-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #96bd15;
+  margin: 0 0 6px 0;
+}
+
+.clear-sub {
+  font-size: 13px;
+  color: #d4d6de;
+  margin: 0 0 16px 0;
+}
+
+/* 右側：操作パネル */
+.controls-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 220px;
+}
+
+/* 十字キーの円形くぼみベース */
+.dpad-circle-base {
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background-color: #b7b5ad;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow:
+    inset 2px 2px 5px rgba(0, 0, 0, 0.12),
+    1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: 54px 54px 54px;
+  grid-template-rows: 54px 54px 54px;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.45));
+}
+
+.dpad-btn {
+  background-color: #2f3136;
+  color: #7c808a;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  transition: background-color 0.05s, transform 0.05s, color 0.05s;
+}
+
+.dpad-btn.up {
+  grid-column: 2;
+  grid-row: 1;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid #222428;
+}
+
+.dpad-btn.left {
+  grid-column: 1;
+  grid-row: 2;
+  border-radius: 8px 0 0 8px;
+  border-right: 1px solid #222428;
+}
+
+.dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  background-color: #2f3136;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dpad-center-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1f2024 30%, #2b2d32 100%);
+}
+
+.dpad-btn.right {
+  grid-column: 3;
+  grid-row: 2;
+  border-radius: 0 8px 8px 0;
+  border-left: 1px solid #222428;
+}
+
+.dpad-btn.down {
+  grid-column: 2;
+  grid-row: 3;
+  border-radius: 0 0 8px 8px;
+  border-top: 1px solid #222428;
+}
+
+/* 押下時（UIクリック & PCキーボード連動） */
+.dpad-btn.active,
+.dpad-btn:active {
+  background-color: #191a1d;
+  color: #96bd15;
+  transform: scale(0.95);
+}
+
+/* 操作ガイド文 */
+.guide-text {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2b2d30;
+  text-align: center;
+  line-height: 1.55;
+}
+
+/* ピル型ボタングループ */
+.pill-btn-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pill-btn-row {
+  display: flex;
+  gap: 12px;
+}
+
+.pill-btn {
+  background-color: #5b5d66;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #3a3b42;
+  transition: transform 0.05s, box-shadow 0.05s, background-color 0.1s;
+}
+
+.pill-btn:hover {
+  background-color: #676973;
+}
+
+.pill-btn:active,
+.pill-btn.active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #3a3b42;
+  background-color: #464850;
+}
+
+/* 答え合わせモードON時のアクティブカラー */
+.pill-btn.answer-btn.on {
+  background-color: #c62828;
+  box-shadow: 0 3px 0 #8e0000;
+}
+
+.pill-btn.answer-btn.on:hover {
+  background-color: #d32f2f;
+}
+
+.pill-btn.small {
+  padding: 6px 14px;
+  font-size: 11px;
+}
+
+/* BGMオンオフボタン */
+.bgm-toggle-btn {
+  background: transparent;
+  border: 1.5px solid #7d7b74;
+  color: #4a4944;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bgm-toggle-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+/* 画面幅が狭い時 */
+@media (max-width: 780px) {
+  .gb-console {
+    flex-direction: column;
+    padding: 20px;
+    gap: 24px;
+  }
+}
